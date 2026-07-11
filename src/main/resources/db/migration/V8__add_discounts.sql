@@ -1,0 +1,15 @@
+CREATE TABLE discounts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    event_id BIGINT NOT NULL,
+    code VARCHAR(50) NOT NULL,
+    type VARCHAR(10) NOT NULL,
+    value DECIMAL(10,2) NOT NULL,
+    max_uses INT NULL,
+    used_count INT NOT NULL DEFAULT 0,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    expires_at TIMESTAMP NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_discount_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+    UNIQUE KEY uk_event_code (event_id, code)
+);
